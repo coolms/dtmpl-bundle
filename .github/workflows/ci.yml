@@ -12,10 +12,17 @@ on:
 permissions:
   contents: read
 
+# A newer push to the same pull request cancels the run it supersedes; runs on the main and develop branches and
+# the weekly run are never cancelled.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   test:
     name: PHP ${{ matrix.php }} ${{ matrix.deps }}
     runs-on: ubuntu-latest
+    timeout-minutes: 5
 
     strategy:
       fail-fast: false
@@ -53,6 +60,7 @@ jobs:
   boundary:
     name: No application code
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
 
@@ -70,6 +78,7 @@ jobs:
   engine-stays-standalone:
     name: Engine is not dragged into the framework
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
       - uses: shivammathur/setup-php@v2
@@ -94,6 +103,7 @@ jobs:
   static:
     name: PHPStan (level 8) and code style
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
 

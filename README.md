@@ -80,4 +80,4 @@ A pass runs once every definition exists, so the wiring survives.
 
 ## License
 
-MIT © Dmitry Popov
+MIT. See [LICENSE](LICENSE).
